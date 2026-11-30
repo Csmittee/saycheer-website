@@ -1,8 +1,8 @@
 /* SayCheer motion: hero printer sequence (first run once per visit, then a play button and a 30 s idle replay),
-   CHEERS soap bubbles in an endless loop, smoothness guard.
+   CHEERS soap bubbles in an endless loop, smoothness guard, play / pause of the Oread preview video (#oread).
    Vanilla JS, plain strings only (no template literals), no library, no globals. First-party, builds no link or address.
    Storage keys (sessionStorage, no personal data): sc_hero_v1, sc_still_v1.
-   CC_SESSION_saycheer_motion_seo_v1, 2026-11-12; follow-up CC_SESSION_saycheer_replay_loop_v1, 2026-11-12; CC_SESSION_saycheer_idle30_v1, 2026-11-12. */
+   CC_SESSION_saycheer_motion_seo_v1, 2026-11-12; follow-up CC_SESSION_saycheer_replay_loop_v1, 2026-11-12; CC_SESSION_saycheer_idle30_v1, 2026-11-12; CC_PROMPT_saycheer_oread_section_v1.0, 2026-12-01. */
 (function () {
   'use strict';
 
@@ -457,7 +457,43 @@
     }
   }
 
-  // Changed: start: bg-still memory, the replay button, then the first hero run only when the head snippet set class hp 2026-11-12
+  // ---------- Oread preview video ----------
+
+  // Changed: new: plays the muted Oread preview while at least half of it is on screen, pauses it when it leaves or the tab is hidden; never starts under reduced motion; a visitor's own pause is respected 2026-12-01
+  function armOread() {
+    var vid = document.querySelector('#oread video');
+    if (!vid || reducedMotion() || !window.IntersectionObserver) { return; }
+    var inView = false;
+    var userPaused = false;
+    var byScript = false;
+    function start() {
+      if (!inView || userPaused || document.hidden || !vid.paused) { return; }
+      vid.muted = true;
+      try {
+        var p = vid.play();
+        if (p && p.catch) { p.catch(function () { /* play refused: the visitor uses the controls */ }); }
+      } catch (e) { /* play refused */ }
+    }
+    function stop() {
+      if (vid.paused) { return; }
+      byScript = true;
+      vid.pause();
+    }
+    vid.addEventListener('pause', function () {
+      if (!byScript && !vid.ended) { userPaused = true; }
+      byScript = false;
+    });
+    vid.addEventListener('play', function () { userPaused = false; });
+    new window.IntersectionObserver(function (entries) {
+      inView = entries[entries.length - 1].intersectionRatio >= 0.5;
+      if (inView) { start(); } else { userPaused = false; stop(); }
+    }, { threshold: [0, 0.5, 1] }).observe(vid);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { stop(); } else { start(); }
+    });
+  }
+
+  // Changed: start: bg-still memory, the replay button, then the first hero run only when the head snippet set class hp 2026-11-12; Oread video armed 2026-12-01
   function init() {
     try {
       if (readKey(K_STILL) === '1') { root.classList.add('bg-still'); }
@@ -466,6 +502,7 @@
     } catch (e) {
       root.classList.remove('hp');
     }
+    try { armOread(); } catch (e) { /* the video keeps its controls */ }
   }
 
   if (document.readyState === 'loading') {
