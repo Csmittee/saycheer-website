@@ -200,6 +200,9 @@ html[lang="th"] .h1-line { line-height: 1.25; letter-spacing: 0; }
 .oread-video { margin: 0 0 20px; }
 .oread-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 20px; background: var(--ink); }
 .oread-video .small { margin: 10px 0 0; text-align: center; }
+@media (max-width: 639px) {
+  .oread-video video { aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 50%; }
+}
 .oread-cta { display: flex; }
 .oread-cta .btn { width: 100%; }
 @media (min-width: 640px) {
