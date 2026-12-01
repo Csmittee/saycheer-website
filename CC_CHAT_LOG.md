@@ -1,9 +1,17 @@
 # CC_CHAT_LOG.md — saycheer-website
-> Version 1.15 — 2026-12-01
-> Changes: small-fix entry (Oread phone crop) added; older entries moved verbatim to docs/archive/CC_CHAT_LOG_ARCHIVE_2026.md (size cap)
-> Previous: Version 1.14 — 2026-12-01 (CC_PROMPT_saycheer_oread_section_v1.0 entry added). Earlier versions (1.0 to 1.13): see docs/archive/CC_CHAT_LOG_ARCHIVE_2026.md
+> Version 1.16 — 2026-12-01
+> Changes: CC_PROMPT_wh_v0.13_cascade_v1.0 entry added
+> Previous: Version 1.15 — 2026-12-01 (small-fix entry (Oread phone crop) added; older entries moved verbatim to docs/archive/CC_CHAT_LOG_ARCHIVE_2026.md (size cap)). Earlier: Version 1.14 — 2026-12-01 (CC_PROMPT_saycheer_oread_section_v1.0 entry added). Earlier versions (1.0 to 1.13): see docs/archive/CC_CHAT_LOG_ARCHIVE_2026.md
 
 ---
+## 2026-12-01 — CC_PROMPT_wh_v0.13_cascade_v1.0 (White House v0.13 cascade; site PR saycheer-website#17, central PR janishammer-central#83)
+**Did:** 3 paths: CLAUDE.md 1.2 (Standard line v0.13, new), .github/pull_request_template.md (WF-11 rules added; Block A unchanged), this log. No page, style, script, picture, generator, workflow, `_redirects`, `_headers` or function touched.
+**Updated:** NONE (no rule file in this repo). **New files:** NONE.
+**Pending Chat verify:** H1 merged diff = the listed paths only; H2 Cloudflare Pages deploy of the merge (branch control UNVERIFIED here; if a main deploy fails while its branch preview passed, the owner sets Preview branch = None and retries).
+**Flags:** documents only, injector untouched, no WORKER CHANGE; NOT VERIFIED LIVE (Cloudflare deploy of this PR).
+**Previous PR QA:** janishammer-central#68 PASS (closed by CC from ticks 2026-12-01); bicu-website#5 PASS (owner in chat). **Owner QA:** n/a — covered by janishammer-central#83 (documents only, NO STEPS, no boxes).
+---
+
 ## 2026-12-01 — small fix: Oread video taller on phones
 **Did:** 3 files here: style.css (one block after the `.oread-video .small` rule: `@media (max-width: 639px)`, `aspect-ratio: 1 / 1`, `object-fit: cover`, `object-position: 50% 50%`; line 201 and desktop 16:9 unchanged; 368 lines), PROJECT_STATE 1.15, this log 1.15. HTML, fx.js and heads untouched.
 **Updated:** NONE. **New files:** NONE.

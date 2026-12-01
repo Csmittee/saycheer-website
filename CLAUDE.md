@@ -1,7 +1,8 @@
 # CLAUDE.md — saycheer-website (seed)
-> Version 1.1 — 2026-11-10
-> Changes: constraint 4 wording (the one public contact is the mailto address); host live; scripts line and launch line brought up to date (CC_SESSION_saycheer_schema_fix_v1)
-> Previous: Version 1.0 — 2026-11-09 (Initial seed (CC_SESSION_saycheer_site_setup_v1)). Earlier: NONE
+> Version 1.2 — 2026-12-01
+> Changes: Standard line (CC_PROMPT_wh_v0.13_cascade_v1.0)
+> Previous: Version 1.1 — 2026-11-10 (constraint 4 wording (the one public contact is the mailto address); host live; scripts line and launch line brought up to date (CC_SESSION_saycheer_schema_fix_v1)). Earlier: Version 1.0 — 2026-11-09 (Initial seed (CC_SESSION_saycheer_site_setup_v1)). Earlier: NONE
+> Standard: White House v0.13 (via janishammer-central WH_STANDARD.md)
 
 Project: SayCheer Photo Booth by Janishammer — stand-alone site, EN + TH, host saycheer.janishammer.com (live).
 Owner: Chairit Smittee (Csmittee) — one-person, GitHub browser only, no local terminal.
